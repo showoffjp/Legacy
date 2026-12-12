@@ -10,6 +10,7 @@ import { flowerById } from "@/lib/data/flowers";
 import { addonById } from "@/lib/data/addons";
 import { hymnById } from "@/lib/data/hymns";
 import { scriptureById } from "@/lib/data/scriptures";
+import { withBase } from "@/lib/site";
 
 const KIND_LABELS: Record<string, string> = {
   "traditional-burial": "Traditional burial",
@@ -42,7 +43,7 @@ export function StepReview() {
     setPublishing(true);
     setPublishError("");
     try {
-      const res = await fetch("/api/memorial", {
+      const res = await fetch(withBase("/api/memorial"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan }),
@@ -65,7 +66,7 @@ export function StepReview() {
     setSending(true);
     setSendError("");
     try {
-      const res = await fetch("/api/coordination", {
+      const res = await fetch(withBase("/api/coordination"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

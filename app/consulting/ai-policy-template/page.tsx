@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Card, Container } from "@/components/ui";
 import { PrintButton } from "@/components/consulting/print-button";
+import { withBase } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Free Church AI Policy Template",
@@ -112,7 +113,7 @@ export default function PolicyTemplatePage() {
         </p>
         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <PrintButton label="Print the template" />
-          <a href="/consulting#contact" className="pill-link">
+          <a href={withBase("/consulting#contact")} className="pill-link">
             Want it tailored to your church? Talk with us <span aria-hidden>→</span>
           </a>
         </div>
@@ -292,7 +293,7 @@ export default function PolicyTemplatePage() {
           A policy is the foundation — the assessment is the house. If you'd like this tailored
           to your church's actual tools, staff, and convictions, with a 12-month roadmap your
           board can adopt alongside it, that's exactly what our{" "}
-          <a href="/consulting#services" className="font-medium text-gold-deep hover:underline">
+          <a href={withBase("/consulting#services")} className="font-medium text-gold-deep hover:underline">
             AI Readiness Assessment
           </a>{" "}
           delivers.

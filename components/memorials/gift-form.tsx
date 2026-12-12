@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Card, Field, SectionHeading, inputCls } from "@/components/ui";
+import { withBase } from "@/lib/site";
 
 /**
  * Memorial gifts — "in lieu of flowers." Guests record a gift given in the
@@ -29,7 +30,7 @@ export function MemorialGifts({
     setSaving(true);
     setError("");
     try {
-      const res = await fetch(`/api/memorials/${slug}/gifts`, {
+      const res = await fetch(withBase(`/api/memorials/${slug}/gifts`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

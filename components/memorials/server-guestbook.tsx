@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Card, Field, SectionHeading, inputCls } from "@/components/ui";
+import { withBase } from "@/lib/site";
 
 export interface GuestbookEntry {
   id: string;
@@ -36,7 +37,7 @@ export function ServerGuestbook({
     setSaving(true);
     setError("");
     try {
-      const res = await fetch(`/api/memorials/${slug}/condolences`, {
+      const res = await fetch(withBase(`/api/memorials/${slug}/condolences`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, message }),
