@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Field, inputCls } from "@/components/ui";
+import { withBase } from "@/lib/site";
 
 /** RSVP for a published memorial's service — helps the family plan the repast. */
 export function RsvpForm({ slug }: { slug: string }) {
@@ -18,7 +19,7 @@ export function RsvpForm({ slug }: { slug: string }) {
     setSaving(true);
     setError("");
     try {
-      const res = await fetch(`/api/memorials/${slug}/rsvp`, {
+      const res = await fetch(withBase(`/api/memorials/${slug}/rsvp`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, attending, guests, note }),

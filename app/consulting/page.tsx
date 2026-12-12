@@ -14,6 +14,7 @@ import { FaqAccordion } from "@/components/consulting/faq";
 import { Icon, type IconName } from "@/components/consulting/icons";
 import { InquiryForm } from "@/components/consulting/inquiry-form";
 import { StatRing } from "@/components/consulting/stat-ring";
+import { withBase } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "AI Consulting for Churches",
@@ -602,7 +603,7 @@ export default function ConsultingPage() {
               <div className="space-y-4 text-base leading-relaxed text-ink-soft">
                 <p>
                   Steward AI comes from the makers of{" "}
-                  <a href="/" className="font-medium text-gold-deep hover:underline">
+                  <a href={withBase("/")} className="font-medium text-gold-deep hover:underline">
                     Legacy
                   </a>
                   , a Christian funeral-planning and memorial platform. We have spent years

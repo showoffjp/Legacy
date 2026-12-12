@@ -5,7 +5,7 @@
   "buildCommand": "next build",
   "crons": [
     {
-      "path": "/api/remembrances/dispatch",
+      "path": "/work/legacy/api/remembrances/dispatch",
       "schedule": "0 13 * * *"
     }
   ]

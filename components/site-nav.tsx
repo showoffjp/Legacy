@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { withBase } from "@/lib/site";
 
 interface NavUser {
   name: string;
@@ -27,7 +28,7 @@ export function SiteNav() {
   const [user, setUser] = useState<NavUser | null>(null);
 
   useEffect(() => {
-    fetch("/api/me")
+    fetch(withBase("/api/me"))
       .then((r) => (r.ok ? r.json() : null))
       .then((body: { user: NavUser | null } | null) => setUser(body?.user ?? null))
       .catch(() => {});

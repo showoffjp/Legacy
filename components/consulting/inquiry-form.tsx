@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Button, Field, inputCls } from "@/components/ui";
 import { CHURCH_SIZES, INQUIRY_EMAIL, INTERESTS } from "@/lib/consulting";
+import { withBase } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -41,7 +42,7 @@ export function InquiryForm() {
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch("/api/consulting/inquiry", {
+      const res = await fetch(withBase("/api/consulting/inquiry"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, church, email, size, interest, message }),

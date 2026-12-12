@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Card, Field, SectionHeading, inputCls } from "@/components/ui";
+import { withBase } from "@/lib/site";
 
 export interface MealOffer {
   id: string;
@@ -37,7 +38,7 @@ export function MealTrain({
     setSaving(true);
     setError("");
     try {
-      const res = await fetch(`/api/memorials/${slug}/meals`, {
+      const res = await fetch(withBase(`/api/memorials/${slug}/meals`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, dish, serves, note }),

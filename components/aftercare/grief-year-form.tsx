@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Button, Field, formatLongDate, inputCls } from "@/components/ui";
+import { withBase } from "@/lib/site";
 
 /**
  * Opt-in to the grief year: gentle notes of comfort timed to the hardest
@@ -25,7 +26,7 @@ export function GriefYearForm() {
     setSending(true);
     setError("");
     try {
-      const res = await fetch("/api/remembrances", {
+      const res = await fetch(withBase("/api/remembrances"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),

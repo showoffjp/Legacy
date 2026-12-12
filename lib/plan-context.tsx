@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { EMPTY_PLAN, type ServicePlan } from "@/lib/types";
+import { withBase } from "@/lib/site";
 
 const STORAGE_KEY = "legacy-service-plan-v1";
 
@@ -74,11 +75,11 @@ export function PlanProvider({ children }: { children: ReactNode }) {
     // Reconcile with the signed-in account copy, if any. Newer wins.
     (async () => {
       try {
-        const me = await fetch("/api/me");
+        const me = await fetch(withBase("/api/me"));
         if (!me.ok) return;
         const { user } = (await me.json()) as { user: { id: string } | null };
         if (!user) return; // planning anonymously — the device copy is the plan
-        const res = await fetch("/api/plan");
+        const res = await fetch(withBase("/api/plan"));
         if (!res.ok) return;
         cloudRef.current = true;
         setCloud(true);
@@ -98,7 +99,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
             // keep in memory
           }
         } else if (local && local.deceased.fullName && localStamp > serverStamp) {
-          void fetch("/api/plan", {
+          void fetch(withBase("/api/plan"), {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ data: local }),
@@ -149,7 +150,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
     if (cloudRef.current) {
       if (cloudTimer.current) clearTimeout(cloudTimer.current);
       cloudTimer.current = setTimeout(() => {
-        void fetch("/api/plan", {
+        void fetch(withBase("/api/plan"), {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ data: next }),
@@ -180,7 +181,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
       // ignore
     }
     if (cloudRef.current) {
-      void fetch("/api/plan", {
+      void fetch(withBase("/api/plan"), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ data: EMPTY_PLAN }),
